@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h3>Add new customer</h3>
+  <form method="post" action="{{ url_for('add_customer') }}">
+    <label>Customer name</label>
+    <input name="name" required>
+    <label>Email</label>
+    <input name="email" type="email">
+    <label>Package</label>
+    <select name="package">
+      <option>Basic 100Mb</option>
+      <option>Pro 500Mb</option>
+      <option>Fiber 1Gb</option>
+    </select>
+    <label>Sector</label>
+    <select name="sector">
+      <option>Private</option>
+      <option>Business</option>
+      <option>Government</option>
+    </select>
+    <button type="submit">Add customer</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Customers</h3>
+  <table>
+    <tr><th>#</th><th>Name</th><th>Email</th><th>Package</th><th>Sector</th></tr>
+    {% for c in customers %}
+      <tr>
+        <td>{{ c.id }}</td>
+        {# VULNERABLE: |safe renders stored input as raw HTML -> Stored XSS #}
+        <td>{{ c.name|safe }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.package }}</td>
+        <td>{{ c.sector }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

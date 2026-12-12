@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h3>Register new user</h3>
+  <form method="post">
+    <label>Username</label>
+    <input name="username" value="{{ username or '' }}" required>
+    <label>Email</label>
+    <input name="email" type="email" value="{{ email or '' }}" required>
+    <label>Password</label>
+    <input name="password" type="password" required>
+    <p class="hint">Policy: min 10 chars, upper + lower + digit + special, not a common password.</p>
+    <button type="submit">Register</button>
+  </form>
+</div>
+{% endblock %}

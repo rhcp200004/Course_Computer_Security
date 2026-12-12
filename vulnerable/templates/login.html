@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h3>Login</h3>
+  <form method="post">
+    <label>Username</label>
+    <input name="username" value="{{ username or '' }}" required>
+    <label>Password</label>
+    <input name="password" type="password" required>
+    <button type="submit">Login</button>
+  </form>
+</div>
+{% endblock %}

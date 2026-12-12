@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Communication_LTD {% block title %}{% endblock %}</title>
+  <style>
+    body{font-family:system-ui,Arial,sans-serif;max-width:760px;margin:30px auto;padding:0 16px;color:#1b2430}
+    nav a{margin-right:14px;text-decoration:none;color:#0b63c4}
+    .banner{background:#b00020;color:#fff;padding:6px 12px;border-radius:6px;font-size:13px}
+    .card{border:1px solid #d9dee6;border-radius:10px;padding:18px;margin-top:16px}
+    input,select{width:100%;padding:8px;margin:6px 0 14px;border:1px solid #c7ced8;border-radius:6px}
+    button{background:#0b63c4;color:#fff;border:0;padding:9px 16px;border-radius:6px;cursor:pointer}
+    table{border-collapse:collapse;width:100%;margin-top:12px}
+    th,td{border:1px solid #d9dee6;padding:8px;text-align:left;font-size:14px}
+    .flash{padding:9px 12px;border-radius:6px;margin:6px 0;font-size:14px}
+    .flash.error{background:#fde8e8;color:#8a1020}
+    .flash.ok,.flash.ok_raw{background:#e7f6ec;color:#0c5a2c}
+    .hint{color:#6b7684;font-size:13px}
+  </style>
+</head>
+<body>
+  <h2>Communication_LTD</h2>
+  <nav>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('system') }}">System</a>
+      <a href="{{ url_for('change_password') }}">Change password</a>
+      <a href="{{ url_for('logout') }}">Logout ({{ session.get('username') }})</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+      <a href="{{ url_for('forgot_password') }}">Forgot password</a>
+    {% endif %}
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}
+      {% if cat == 'ok_raw' %}
+        {# VULNERABLE: renders user input without escaping -> XSS #}
+        <div class="flash ok">{{ msg|safe }}</div>
+      {% else %}
+        <div class="flash {{ cat }}">{{ msg }}</div>
+      {% endif %}
+    {% endfor %}
+  {% endwith %}
+
+  {% block body %}{% endblock %}
+</body>
+</html>

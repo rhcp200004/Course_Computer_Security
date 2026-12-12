@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Runtime / simulated email output
+outbox/
+*/outbox/
+
+# Local secrets - DO NOT commit the real DB credentials
+config/db_config.json
+
+# Env / IDE
+.venv/
+venv/
+.env
+.vscode/
+.idea/
